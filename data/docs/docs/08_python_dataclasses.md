@@ -1,0 +1,26 @@
+# Dataclasses
+
+- The `dataclasses` module provides a decorator for classes that primarily store data.
+- Applying `@dataclass` can generate methods such as `__init__`, `__repr__`, and `__eq__`.
+- Dataclass fields are normally declared using type annotations.
+- Fields without defaults must appear before fields with defaults in the generated initializer.
+- Use a default value when a field has a safe, reusable immutable default.
+- Use `field(default_factory=list)` to create a new list for each instance.
+- Do not use a shared mutable list or dictionary as a direct field default.
+- `default_factory` can call a function to create a fresh object when an instance is initialized.
+- Use `frozen=True` to prevent ordinary assignment to fields after initialization.
+- A frozen dataclass is useful for value-like objects that should not change after creation.
+- Freezing is shallow: a mutable object stored inside a frozen dataclass may still be mutated internally.
+- `field(repr=False)` can omit a field from the generated representation.
+- `field(compare=False)` can exclude a field from generated equality comparisons.
+- `__post_init__` runs after the generated initializer and can validate or derive field values.
+- Use `slots=True` when appropriate to reduce per-instance attribute storage and prevent arbitrary new attributes.
+- Use `kw_only=True` when fields should be passed by keyword in the generated initializer.
+- `dataclasses.asdict()` converts a dataclass instance into a dictionary, recursively processing nested dataclasses.
+- `dataclasses.replace()` creates a new instance with selected fields changed.
+- Dataclasses do not automatically validate all type annotations at runtime.
+- Add explicit validation in `__post_init__` or factory functions when data must satisfy invariants.
+- Dataclasses are not automatically the best choice for objects with complex behavior or resource management.
+- Use ordinary classes when initialization or lifecycle behavior requires more control.
+- Test default handling, equality behavior, frozen behavior, and validation rules.
+- Keep dataclass fields focused on the data concept represented by the class.

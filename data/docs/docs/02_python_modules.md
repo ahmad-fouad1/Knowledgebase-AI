@@ -1,0 +1,26 @@
+# Python Modules
+
+- A module is a Python source file that can define functions, classes, constants, and executable statements.
+- Importing a module makes its names available through the module namespace.
+- `import package.module` binds the module, so callers can access members with dotted notation.
+- `from package.module import name` binds a selected member directly in the importing namespace.
+- Absolute imports start from a package or top-level import location and are often clearer in larger applications.
+- Relative imports use leading dots and are useful for references within the same package.
+- Python searches locations listed in `sys.path` when resolving imports.
+- The first import normally executes a module body and stores the resulting module object in `sys.modules`.
+- Later imports in the same interpreter usually reuse the cached module rather than executing it again.
+- Keep module-level statements lightweight because they run when the module is first imported.
+- The `if __name__ == "__main__":` guard runs a block only when the file is executed as the main program.
+- The same guard lets a file provide importable functions without automatically running its command-line behavior.
+- A package groups related modules in a directory and may include an `__init__.py` file.
+- An `__init__.py` file can mark a regular package and define its public package interface.
+- Namespace packages can span multiple directories and do not require an `__init__.py` file in every portion.
+- Avoid naming project modules after standard-library modules, because name collisions can cause confusing imports.
+- Circular imports occur when modules depend on each other during initialization and can expose partially initialized modules.
+- Reduce circular dependencies by moving shared definitions to a third module or by restructuring responsibilities.
+- Use explicit imports and a consistent package layout to make dependencies easier to understand.
+- Private-by-convention names often begin with a single underscore, indicating that they are intended for internal use.
+- `__all__` can declare the names exported by wildcard imports, although explicit imports are usually clearer.
+- Run a module as a script with `python -m package.module` when package context should be preserved.
+- Tests should verify both the module behavior and that importing it does not trigger unwanted side effects.
+- Keep configuration and application startup in a clear entry point rather than scattering startup code across modules.

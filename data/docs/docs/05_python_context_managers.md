@@ -1,0 +1,26 @@
+# Python Context Managers
+
+- A context manager coordinates setup and cleanup around a block of code.
+- The `with` statement enters a context manager before running the indented block.
+- When the block exits, the context manager receives a cleanup call even if an exception occurred.
+- File objects are context managers, so `with open(path) as handle:` closes the file after the block.
+- Closing a file releases the associated operating-system resource and helps ensure buffered data is flushed.
+- The value returned by `__enter__` is assigned to the name after `as`.
+- `__exit__` receives exception information when the block exits because of an exception.
+- An `__exit__` method can suppress an exception by returning a truthy value, but this should be done deliberately.
+- Most cleanup context managers should allow unexpected exceptions to propagate.
+- Implement a class-based context manager with `__enter__` and `__exit__` methods.
+- Use `contextlib.contextmanager` to create a context manager from a generator function.
+- In a generator-based manager, code before `yield` performs setup and code after `yield` performs cleanup.
+- Place cleanup in a `finally` block inside a generator-based context manager when it must always run.
+- `contextlib.closing` adapts an object with a `close` method to the context-manager protocol.
+- `contextlib.suppress` can suppress a narrowly specified exception type in a small block.
+- `contextlib.ExitStack` manages a dynamic number of context managers and registers cleanup callbacks.
+- Nested `with` statements can be written as one `with` statement with multiple context managers.
+- Context managers are useful for files, locks, temporary state, database transactions, and other resources.
+- Acquire a lock inside a `with` block so it is released when the block exits.
+- Keep the managed block as short as practical to limit how long scarce resources remain in use.
+- If setup fails partway through, a well-designed context manager should still clean up resources already acquired.
+- Prefer context managers over manual open/close or acquire/release pairs because they centralize cleanup.
+- Tests can verify both normal cleanup and cleanup when the managed block raises an exception.
+- Use clear context-manager names that communicate the resource or temporary condition being managed.

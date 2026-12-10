@@ -1,0 +1,26 @@
+# Command Line Interfaces
+
+- A command-line interface lets users operate a program by entering commands and options in a terminal.
+- Python provides the `argparse` module for defining command-line arguments.
+- Positional arguments are identified by their position in the command.
+- Optional arguments are commonly introduced with flags such as `--output` or `--verbose`.
+- `argparse` can generate usage instructions and help text automatically.
+- Use `type` or custom parsing functions to convert and validate argument values.
+- Use `choices` when an option should accept only a fixed set of values.
+- Define sensible defaults for optional arguments and document them in help text.
+- Parse arguments in the executable entry point rather than deep inside reusable business functions.
+- Pass parsed values into application functions so those functions can also be called from tests or a GUI.
+- Keep CLI parsing separate from application logic.
+- Use subcommands when a tool supports distinct operations such as `index`, `search`, and `remove`.
+- Return exit code zero for success by convention.
+- Return a non-zero exit code when a command fails so scripts can detect the failure.
+- Write ordinary results to standard output and diagnostics or errors to standard error when appropriate.
+- Use concise error messages that explain what failed and how the user can correct it.
+- Provide machine-readable output such as JSON when other programs need to consume command results.
+- Be consistent about whether output is intended for a person or an automated caller.
+- Avoid printing secrets or sensitive data in command output.
+- Validate file paths and other external arguments before performing destructive operations.
+- Use `--help` output as a concise description of the command contract.
+- Test argument parsing with representative valid and invalid command lines.
+- Keep commands predictable so they can be safely used in scripts and automation.
+- Use standard input and output streams when a command should participate in shell pipelines.

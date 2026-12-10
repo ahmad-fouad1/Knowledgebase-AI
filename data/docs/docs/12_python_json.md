@@ -1,0 +1,26 @@
+# JSON Handling
+
+- JSON is a text format commonly used to exchange structured data between applications.
+- Python provides the standard-library `json` module for parsing and serializing JSON.
+- `json.loads(text)` parses JSON text and returns the corresponding Python object.
+- `json.dumps(value)` converts a supported Python object into a JSON-formatted string.
+- `json.load(file_object)` reads and parses JSON from an open text stream.
+- `json.dump(value, file_object)` serializes a Python object into an open text stream.
+- JSON objects become Python dictionaries, and JSON arrays become Python lists.
+- JSON strings become Python strings, numbers become numeric values, booleans become `True` or `False`, and null becomes `None`.
+- JSON object keys are strings; non-string Python dictionary keys may be converted during serialization.
+- Use `indent` in `json.dumps()` or `json.dump()` to create human-readable formatted output.
+- Use `sort_keys=True` when a stable key ordering is useful for readable output or comparisons.
+- By default, the JSON encoder supports common scalar and collection types but not every Python object.
+- Provide a custom encoder or conversion step when serializing types such as dates or application-specific objects.
+- Invalid JSON text raises `json.JSONDecodeError` during parsing.
+- Catch parsing errors at input boundaries and provide a clear validation message.
+- Valid JSON syntax does not guarantee that the data has the shape or values your application expects.
+- Validate required keys, data types, and allowed values after parsing external JSON.
+- Never treat parsed JSON as trusted configuration without checking its contents.
+- Use UTF-8 text encoding consistently when reading and writing JSON files.
+- For repeated writes, consider whether a partial write could leave a corrupt file and use a safe replacement strategy when needed.
+- JSON Lines stores one JSON value per line and is convenient for streaming records and evaluation datasets.
+- Each JSON Lines record should be valid JSON on its own line.
+- Keep secrets out of exported JSON files unless the file is handled through a secure secret-management process.
+- Tests should cover valid data, malformed JSON, missing fields, and unexpected value types.

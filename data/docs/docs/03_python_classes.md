@@ -1,0 +1,26 @@
+# Python Classes
+
+- A class defines a new type by grouping data attributes and methods that operate on that data.
+- Create an instance by calling the class, for example `account = Account()`.
+- An instance method conventionally receives the instance as its first parameter, named `self`.
+- `self` is a normal parameter name by convention; Python supplies the instance when the method is called on it.
+- `__init__` initializes an already-created instance and should not return a value other than `None`.
+- Instance attributes usually store data specific to one object.
+- Class attributes are defined on the class and are shared through the class unless shadowed on an instance.
+- Be careful with mutable class attributes because instances can observe changes to the same shared object.
+- Use properties when attribute access should expose a controlled getter, setter, or computed value.
+- `@classmethod` receives the class as its first argument and is often used for alternative constructors.
+- `@staticmethod` receives no automatic instance or class argument and is suitable for a related utility operation.
+- Inheritance lets a subclass reuse or specialize behavior from a base class.
+- Use inheritance when the subtype genuinely satisfies the behavioral contract of the parent type.
+- Composition builds an object from collaborating objects and is often simpler than a deep inheritance hierarchy.
+- `super()` delegates to the next implementation in the method resolution order.
+- Python supports multiple inheritance, and its method resolution order determines how methods are found.
+- Dunder methods such as `__repr__`, `__str__`, and `__eq__` integrate objects with language operations.
+- `__repr__` should ideally provide an unambiguous developer-oriented representation.
+- Encapsulation in Python is largely based on conventions and properties rather than strict private access controls.
+- A leading double underscore triggers name mangling for many class attributes; it is not a general security feature.
+- Keep constructors focused on establishing valid initial state and avoid performing unnecessary network or file operations there.
+- Prefer small classes with cohesive responsibilities over classes that manage unrelated tasks.
+- Test public behavior and important invariants rather than relying on private implementation details.
+- Document class invariants so users understand which states are valid.

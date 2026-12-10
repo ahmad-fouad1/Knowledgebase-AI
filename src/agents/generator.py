@@ -18,5 +18,14 @@ class GeneratorAgent(BaseAgent):
         else:
             answer = "I could not generate an answer because no language model is configured." if not state.accepted else state.accepted[0].text
         state.answer = answer.strip()
-        state.citations = [{"document": x.document, "chunk_id": x.chunk_id, "page": x.page, "excerpt": x.text} for x in state.accepted if f"{x.chunk_id}" in state.answer]
+        state.citations = [
+            {
+                "document": x.document,
+                "chunk_id": x.chunk_id,
+                "page": x.page,
+                "excerpt": x.text,
+                "cited_in_answer": x.chunk_id in state.answer,
+            }
+            for x in state.accepted
+        ]
         return {"answer": state.answer, "citation_count": len(state.citations), "summary": "Generated answer with grounded citation instructions"}

@@ -1,0 +1,26 @@
+# Iterators and Generators
+
+- An iterable is an object that can provide an iterator, commonly through `iter(obj)`.
+- An iterator produces values one at a time and remembers its current position.
+- An iterator implements `__iter__` and `__next__`.
+- Calling `next(iterator)` requests the next item.
+- An iterator signals that it is exhausted by raising `StopIteration`.
+- A `for` loop obtains an iterator and repeatedly requests values until it is exhausted.
+- A generator function uses `yield` to produce values lazily.
+- Calling a generator function returns a generator object without executing the whole function body immediately.
+- Each `next()` call resumes a generator until it yields another value or finishes.
+- Generators automatically implement the iterator protocol.
+- Lazy iteration can reduce peak memory use when processing large files or streams.
+- Use `yield` when producing a sequence incrementally rather than building a complete list first.
+- A generator expression uses parentheses, such as `(x * x for x in values)`.
+- A list comprehension creates a list immediately, while a generator expression produces values on demand.
+- An iterator is usually consumed as it is traversed; create a new iterator when a second pass is required.
+- `itertools` provides building blocks such as `chain`, `islice`, and `groupby` for iterator pipelines.
+- `enumerate()` yields index-value pairs without manually maintaining a counter.
+- `zip()` combines values from multiple iterables and stops when the shortest input is exhausted by default.
+- Use `itertools.zip_longest()` when unmatched trailing values should be retained with a fill value.
+- Generators can be composed so each stage transforms or filters values from the previous stage.
+- A generator can use `return` to signal completion; a returned value is available through `StopIteration` to advanced callers.
+- Be cautious when storing a generator for later use because it may already have been partially or fully consumed.
+- Prefer clear iterator pipelines over deeply nested generator expressions that are difficult to debug.
+- Tests should check yielded values, order, and behavior when the iterator is exhausted.

@@ -1,0 +1,26 @@
+# Python Logging
+
+- The `logging` module records diagnostic and operational events from Python applications.
+- Logging is generally more flexible than using `print()` for diagnostics in reusable code.
+- A logger is obtained with `logging.getLogger(name)` and is commonly named after the module.
+- Loggers create records that can be processed by configured handlers.
+- Handlers decide where log records are sent, such as a console or file.
+- Formatters control how fields such as time, level, logger name, and message are rendered.
+- Common severity levels include DEBUG, INFO, WARNING, ERROR, and CRITICAL.
+- DEBUG is useful for detailed troubleshooting information during development.
+- INFO records normal application events that are useful to operators.
+- WARNING indicates an unexpected condition that may need attention but does not necessarily stop the program.
+- ERROR indicates that an operation failed or could not complete as intended.
+- CRITICAL indicates a severe problem that may prevent the application from continuing.
+- Application entry points should configure logging; reusable libraries should generally avoid configuring global handlers.
+- Use parameterized logging calls such as `logger.info("Loaded %s records", count)`.
+- Parameterized logging can defer message formatting when the record is not emitted.
+- Include useful identifiers such as request IDs or document IDs when they help trace an operation.
+- Use exception logging with `logger.exception()` inside an exception handler when a traceback is useful.
+- Do not log passwords, API keys, access tokens, private prompts, or other sensitive information.
+- Configure log levels and destinations according to the environment.
+- Use structured or consistently formatted logs when automated log analysis is important.
+- Logging should provide operational context without exposing unnecessary personal or confidential data.
+- Avoid duplicate handlers because they can cause the same message to appear multiple times.
+- Tests can use log capture tools to check that important warnings or errors are recorded.
+- Rotate or manage log files so long-running applications do not consume unbounded disk space.

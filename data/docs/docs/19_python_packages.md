@@ -1,0 +1,26 @@
+# Python Packages
+
+- A Python package groups related modules into a directory-based namespace.
+- A regular package commonly contains an `__init__.py` file.
+- A package can contain subpackages and modules arranged by responsibility.
+- Use a clear package structure to separate application layers and reusable components.
+- An import path identifies a module or package that Python can locate.
+- A virtual environment isolates project dependencies from other Python projects.
+- Create a virtual environment with the `venv` module.
+- Activate the environment using the command appropriate for the operating system and shell, or call its Python executable directly.
+- Install dependencies into the environment used to run the project.
+- Record direct dependencies in a requirements file or project metadata.
+- Pin dependency versions when reproducibility is important.
+- An exact version pin improves repeatability but should be updated deliberately to receive fixes and improvements.
+- Test dependency updates before deploying them.
+- Avoid installing packages globally when project isolation is needed.
+- Use a package manager such as pip to install packages from configured package indexes.
+- Keep development-only tools separate from runtime dependencies when practical.
+- Use `pyproject.toml` for modern project metadata and tool configuration where appropriate.
+- Build and install a project package when it needs to be reused or distributed.
+- Keep package names distinct from standard-library modules and other local modules.
+- Use dependency review and security scanning as part of maintenance for externally supplied packages.
+- Limit dependencies to those that provide meaningful value because every dependency adds maintenance and supply-chain risk.
+- Document supported Python versions and installation steps for contributors.
+- Run tests in a clean environment to confirm that declared dependencies are sufficient.
+- Commit dependency declarations, not a developer-specific virtual environment directory.

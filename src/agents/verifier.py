@@ -14,6 +14,8 @@ class VerifierAgent(BaseAgent):
         invalid = [item for item in cited_ids if item.strip() not in valid_ids]
         if state.route == "knowledge" and not state.accepted:
             status, reason = "fail", "The answer has no accepted evidence."
+        elif state.route == "knowledge" and not cited_ids:
+            status, reason = "fail", "The answer did not include a source citation."
         elif invalid:
             status, reason = "fail", "The answer contains a citation that is not in the accepted evidence."
         elif hasattr(state.llm, "chat_json"):

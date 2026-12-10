@@ -1,0 +1,26 @@
+# Filesystem Paths
+
+- Filesystem paths identify files and directories on a computer.
+- `pathlib.Path` provides an object-oriented interface for working with paths.
+- Create a path with `Path("folder/file.txt")` rather than manually joining path strings.
+- Use the `/` operator on a `Path` to combine path components.
+- `Path.read_text()` reads text from a file, while `Path.write_text()` writes text.
+- `Path.read_bytes()` and `Path.write_bytes()` operate on raw bytes.
+- Pass an explicit encoding such as UTF-8 when reading or writing text files.
+- `Path.exists()` checks whether a path exists.
+- `Path.is_file()` and `Path.is_dir()` distinguish files from directories.
+- `Path.mkdir()` creates a directory; use `parents=True` to create missing parent directories.
+- Use `exist_ok=True` when an already existing directory should not cause an error.
+- `Path.glob()` finds entries matching a pattern in a directory.
+- `Path.rglob()` searches recursively through subdirectories.
+- `Path.name`, `Path.stem`, and `Path.suffix` expose common parts of a path.
+- `Path.resolve()` produces an absolute resolved path and can help normalize a path before checks.
+- User-controlled paths must be validated before reading, writing, or deleting files.
+- Prevent path traversal by ensuring a resolved target remains inside the intended storage directory.
+- Do not assume a filename extension proves that a file contains the expected content type.
+- Use context managers when working with lower-level file handles so resources are reliably closed.
+- Handle permission errors, missing files, and storage failures at application boundaries.
+- Use temporary directories for tests that create filesystem content.
+- Prefer atomic replacement patterns when updating important files so readers do not observe partially written content.
+- Be careful with symbolic links when validating paths for security-sensitive operations.
+- Keep generated files in a dedicated application data directory rather than mixing them with source code.

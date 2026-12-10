@@ -1,0 +1,26 @@
+# Secure Python Practices
+
+- Treat data received from users, files, networks, and external systems as untrusted input.
+- Validate input types, lengths, formats, and allowed values before processing.
+- Avoid `eval()` for untrusted input because it evaluates Python expressions.
+- Avoid unsafe deserialization formats or APIs for data that an attacker could control.
+- Use JSON or other constrained data formats when exchanging ordinary structured data.
+- Parsing data safely is not enough; validate its schema and business rules afterward.
+- Validate uploaded filenames and content rather than trusting the supplied extension.
+- Resolve user-controlled filesystem paths and ensure they remain inside the intended storage area.
+- Use least privilege so each process or component has only the access it needs.
+- Keep passwords, API keys, tokens, and private keys out of source code.
+- Load secrets through environment configuration or a dedicated secret manager.
+- Never write credentials or sensitive prompts into logs.
+- Rotate credentials when they are exposed or when policy requires rotation.
+- Use HTTPS for sensitive network communication.
+- Apply timeouts and bounded resource limits to operations involving external services or files.
+- Limit upload size and validate document types before parsing uploaded content.
+- Be cautious with archive extraction because crafted paths may attempt to write outside the destination directory.
+- Use parameterized database queries when working with SQL databases instead of building SQL by string concatenation.
+- Keep dependencies updated and review security advisories relevant to the project.
+- Use trusted package sources and review dependencies before adding them to a production application.
+- Handle errors without exposing stack traces, internal paths, or secret values to ordinary users.
+- Apply authorization checks on every operation that reads, changes, or deletes protected data.
+- Use secure random generators for security tokens rather than predictable pseudo-random values.
+- Test security-sensitive validation and access-control behavior, including attempts with malformed input.

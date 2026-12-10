@@ -1,0 +1,27 @@
+# Python Functions
+
+- Functions group reusable behavior behind a named interface and help separate a program into understandable units.
+- Define a function with `def`, followed by its name, parameters, and an indented body.
+- A function call evaluates its body and returns the value specified by `return`.
+- A function that reaches the end without executing `return` returns `None`.
+- Parameters are names in the function definition; arguments are the values supplied by the caller.
+- Positional arguments are matched to parameters by their order in the call.
+- Keyword arguments match parameters by name and can make calls easier to read.
+- Default parameter values are used when the caller omits the corresponding argument.
+- Default expressions are evaluated once when the function is defined, not on every call.
+- A mutable default such as `items=[]` can therefore be shared across calls; prefer `None` and create a new list inside the function.
+- Parameters after `*` are keyword-only and must be supplied by name.
+- Parameters before `/` are positional-only and cannot be supplied by keyword.
+- `*args` collects extra positional arguments into a tuple.
+- `**kwargs` collects extra keyword arguments into a dictionary.
+- Type annotations document expected parameter and return types for readers and static tools.
+- Python does not automatically enforce ordinary type annotations at runtime.
+- Keep a function focused on one clear responsibility to make it easier to test and reuse.
+- Prefer explicit return values over changing distant global state.
+- A docstring placed immediately inside a function describes its purpose, parameters, return value, and relevant behavior.
+- Use descriptive names that communicate the action or result, such as `calculate_total` or `load_records`.
+- Functions can be passed as arguments and returned from other functions because they are first-class objects.
+- A lambda expression creates a small anonymous function and is best reserved for simple expressions.
+- Recursion occurs when a function calls itself; it needs a base case to stop recurring.
+- Unit tests should cover normal inputs, boundary cases, and invalid inputs where the function defines an error contract.
+- Example: `def add(a: int, b: int) -> int: return a + b` documents a simple two-argument operation.

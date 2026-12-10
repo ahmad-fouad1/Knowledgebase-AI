@@ -1,0 +1,26 @@
+# HTTP Client Design
+
+- HTTP clients send requests to services and receive status codes, headers, and response bodies.
+- Choose a client library that matches the application needs, such as a synchronous or asynchronous HTTP client.
+- Set explicit connection and response timeouts so requests do not wait indefinitely.
+- Check the response status code before treating a response body as successful data.
+- An HTTP success status does not guarantee that the response body matches the expected schema.
+- Handle connection errors, timeouts, and HTTP error responses as distinct failure categories when useful.
+- Use bounded retries rather than retrying forever.
+- Retry only when the operation is safe to repeat or when the server provides an idempotency mechanism.
+- GET requests are intended to be safe and are commonly retryable, while repeating some POST requests may create duplicate effects.
+- Use exponential backoff and jitter when appropriate to reduce synchronized retry traffic.
+- Respect server retry guidance such as a `Retry-After` header when the client supports it.
+- Validate response content types and parse response data defensively.
+- Keep authentication credentials in environment-based configuration or a secret manager.
+- Do not commit API tokens, passwords, or private keys into source code.
+- Use HTTPS to protect data in transit when communicating with services over untrusted networks.
+- Limit the amount of response data accepted when dealing with untrusted endpoints.
+- Log request identifiers, status codes, and durations without logging secrets or sensitive bodies.
+- Close or release response resources according to the HTTP client library documentation.
+- Use connection pooling when repeated requests to the same service make it beneficial.
+- Validate user-provided URLs and avoid allowing untrusted input to reach internal network services.
+- Handle rate limits explicitly and reduce request frequency when a service signals overload.
+- Write tests with mocked responses for status codes, timeouts, malformed data, and retry behavior.
+- Keep HTTP transport logic separate from application business rules.
+- Document expected endpoints, authentication requirements, timeout settings, and retry policy.

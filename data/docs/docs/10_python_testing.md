@@ -1,0 +1,26 @@
+# Python Testing
+
+- Testing checks whether program behavior matches its intended requirements.
+- A unit test should focus on one behavior and run independently from unrelated external systems.
+- Pytest discovers test modules and functions using standard naming patterns such as `test_*.py` and `test_*`.
+- An assertion compares actual behavior with an expected condition.
+- Use descriptive test names that explain the condition and expected result.
+- Fixtures provide reusable setup and teardown for tests.
+- Fixture scope controls how often setup is performed, such as once per test function or once per test session.
+- Parameterization lets one test run against several input and expected-output combinations.
+- Test normal cases, boundary values, empty inputs, and invalid inputs.
+- Use `pytest.raises()` to verify that code raises the expected exception.
+- Mock external services at system boundaries to keep unit tests deterministic.
+- Patch the name used by the module under test rather than assuming the original dependency lookup location.
+- Keep integration tests separate from fast unit tests because integration tests may require networks, databases, or files.
+- Tests should not depend on execution order or shared mutable state.
+- Use temporary directories and files for filesystem tests.
+- Clean up resources created during tests, preferably with fixtures or context managers.
+- Check return values and observable side effects that are part of the public contract.
+- Avoid asserting private implementation details that may change without changing user-visible behavior.
+- Use coverage reports to find untested areas, but high coverage alone does not prove correctness.
+- Run tests after changing dependencies or configuration that may affect runtime behavior.
+- Keep test data small and understandable unless a large dataset is specifically needed.
+- Name test cases around expected behavior rather than the internal method being called.
+- Add regression tests for bugs so the same failure is less likely to return.
+- Continuous integration can run the test suite automatically for each change.

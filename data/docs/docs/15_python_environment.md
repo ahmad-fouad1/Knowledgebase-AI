@@ -1,0 +1,26 @@
+# Environment Variables
+
+- Environment variables provide configuration to a process without embedding deployment-specific values in source code.
+- They are commonly used for API keys, service URLs, feature flags, and environment names.
+- Use `os.environ` to access the current process environment mapping.
+- Use `os.getenv()` when a missing variable should result in a default value or `None`.
+- Use `os.environ[name]` when a required variable must exist and absence should raise an error.
+- Environment variable values are strings and may need parsing into integers, booleans, or structured settings.
+- Validate configuration at application startup so errors are reported before normal work begins.
+- Read environment variables at the application boundary and pass configuration into components explicitly.
+- Explicit configuration objects make dependencies easier to test and reason about.
+- Avoid reading environment variables throughout many unrelated modules because it hides dependencies.
+- A `.env` file can simplify local development when used with a suitable loader.
+- Keep `.env` files out of version control when they contain secrets or machine-specific configuration.
+- Provide a `.env.example` file containing placeholder names but no real credentials.
+- Production secrets should be managed through the deployment platform or a dedicated secret manager when available.
+- Do not print or log secret values while diagnosing configuration problems.
+- Use separate credentials for development, testing, and production environments.
+- Apply least privilege to credentials so each component receives only the permissions it needs.
+- Rotate credentials when they may have been exposed or when the organization requires rotation.
+- Fail clearly when required configuration is missing or malformed.
+- Document which variables are required, optional, and supported by the application.
+- Use consistent variable naming conventions, often uppercase with underscores.
+- Be careful when passing environment variables to subprocesses because they may inherit the parent environment.
+- Tests should inject controlled configuration rather than depending on a developer machine environment.
+- Never commit real API keys, passwords, or access tokens to a repository.

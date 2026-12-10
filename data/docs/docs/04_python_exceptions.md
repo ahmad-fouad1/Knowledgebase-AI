@@ -1,0 +1,26 @@
+# Python Exceptions
+
+- Exceptions represent errors or unusual conditions that interrupt normal control flow.
+- Use `try` around operations that may fail and `except` to handle failures the program can reasonably recover from.
+- Catch specific exception types instead of using a broad `except` that may hide programming mistakes.
+- An `except` clause can bind the exception object with `as`, allowing its details to be inspected or logged.
+- An `else` block runs when the `try` suite completes without raising an exception.
+- A `finally` block runs whether or not an exception occurred and is useful for cleanup.
+- Use `raise` to signal that a function cannot satisfy its contract.
+- Raise `ValueError` when an argument has an acceptable type but an invalid value.
+- Raise `TypeError` when an operation receives an object of an inappropriate type.
+- Use `KeyError` for a missing mapping key and `IndexError` for an out-of-range sequence index.
+- Prefer built-in exception types when they accurately describe the failure.
+- Create a custom exception class when an application needs a meaningful domain-specific error category.
+- Custom exceptions commonly inherit from `Exception` or from a more specific application exception.
+- Exception chaining with `raise NewError(...) from exc` preserves the original cause.
+- Use `from None` only when intentionally suppressing display of the previous exception context.
+- Do not use exceptions as routine substitutes for simple conditional checks when a normal branch is clearer.
+- Keep the `try` block narrow so the handler does not accidentally catch errors from unrelated code.
+- When cleanup is tied to a resource, prefer a context manager instead of duplicating cleanup in multiple handlers.
+- Log exceptions with traceback information when diagnosis is needed, but avoid logging secrets or sensitive input.
+- An exception that is caught should be handled, translated, or deliberately re-raised rather than silently ignored.
+- At application boundaries, convert low-level failures into clear messages suitable for the user.
+- Tests should verify that invalid inputs raise the documented exception type.
+- Use `assert` for internal invariants and debugging, not for validating untrusted user input.
+- An unhandled exception normally propagates up the call stack and may terminate the current operation.

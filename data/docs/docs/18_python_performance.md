@@ -1,0 +1,26 @@
+# Performance Basics
+
+- Performance work should begin by measuring real behavior rather than guessing which code is slow.
+- Use `time.perf_counter()` to measure elapsed durations with a high-resolution performance counter.
+- Use a profiler to identify which functions consume the most time during representative workloads.
+- Benchmark with realistic inputs because small examples may hide important costs.
+- Choose an algorithm with appropriate time and space complexity before optimizing syntax.
+- An algorithm with quadratic growth may become impractical as input size increases.
+- Use efficient built-in data structures and operations when they match the problem.
+- Dictionaries and sets provide efficient average-case membership and key lookup for common workloads.
+- Caching can reduce repeated work when a computation is deterministic and its inputs are suitable cache keys.
+- Caching trades memory usage and invalidation complexity for reduced computation time.
+- `functools.lru_cache` provides a bounded cache for functions whose arguments are hashable.
+- Cache only when repeated calls are common enough to justify the memory and maintenance cost.
+- Generators can reduce peak memory consumption by producing items incrementally.
+- Batching operations can reduce repeated overhead when interacting with external services or storage.
+- For I/O-bound tasks, concurrency may improve throughput when waiting dominates total time.
+- Asyncio can coordinate I/O-bound work, but it does not automatically speed up CPU-bound calculations.
+- For CPU-bound work, consider algorithmic improvements or suitable parallel execution approaches after measuring.
+- Avoid micro-optimizing code before profiling identifies it as a meaningful bottleneck.
+- Keep performance changes readable and verify that they preserve correctness.
+- Measure latency, throughput, and memory use according to the needs of the application.
+- Consider startup time separately from steady-state request performance.
+- Use repeated benchmark runs and compare results under similar conditions.
+- Logging, network calls, disk access, and serialization can contribute significant overhead.
+- Record the dataset size and environment when reporting performance results.

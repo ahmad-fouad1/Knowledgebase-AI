@@ -9,7 +9,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from src.config import AppConfig
-from src.evaluation import load_cases, run_evaluation
+from src.evaluation import compare_question
 from src.indexer import IndexStore, SentenceTransformerEmbedder
 from src.llm import GroqClient, LLMConfigurationError
 from src.orchestrator import run_agentic_query
@@ -229,21 +229,17 @@ def main() -> None:
                 finished=True,
             )
 
-        c1, c2 = st.columns(2)
-        with c1:
-            if st.button("New conversation"):
-                st.session_state["conversation_id"] = str(uuid.uuid4())
-                st.session_state["chat_messages"] = []
-                st.session_state.pop("last_result", None)
-                st.rerun()
-        with c2:
-            if st.button("Clear history"):
-                st.session_state["chat_messages"] = []
-                st.rerun()
+        if st.button("New conversation"):
+            st.session_state["conversation_id"] = str(uuid.uuid4())
+            st.session_state["chat_messages"] = []
+            st.session_state.pop("last_result", None)
+            st.session_state.pop("last_question", None)
+            st.rerun()
 
         question = st.chat_input("Ask about the indexed documentation")
         if question:
             st.session_state["chat_messages"].append({"role": "user", "content": question})
+            st.session_state["last_question"] = question
             activity_placeholder = st.empty()
 
             def on_agent_update(state):
@@ -296,7 +292,12 @@ def main() -> None:
             st.info("Citations from the latest answer will appear here.")
         else:
             for citation in result.citations:
-                with st.expander(f"{citation['document']} · {citation['chunk_id']} · page {citation.get('page', 'n/a')}"):
+                cited_label = "cited" if citation.get("cited_in_answer") else "accepted evidence"
+                with st.expander(f"{citation['document']} · {citation['chunk_id']} · page {citation.get('page', 'n/a')} · {cited_label}"):
+                    if citation.get("cited_in_answer"):
+                        st.success("This chunk is explicitly cited in the answer.")
+                    else:
+                        st.info("This chunk was accepted as supporting evidence, but its ID was not repeated verbatim by the model.")
                     st.write(citation["excerpt"])
 
     with tabs[3]:
@@ -320,21 +321,47 @@ def main() -> None:
 
     with tabs[5]:
         st.header("Evaluation")
-        cases = load_cases(ROOT / "data" / "eval_questions.json")
-        st.write(f"Loaded {len(cases)} evaluation questions.")
-        if st.button("Run three-mode evaluation", type="primary"):
-            try:
-                with st.spinner("Running direct LLM, traditional RAG, and agentic RAG..."):
-                    report = run_evaluation(index, get_llm(), cases)
-                st.session_state["evaluation_report"] = report
-            except Exception as exc:
-                st.error(f"Evaluation failed: {exc}")
+        comparison_question = st.text_area(
+            "Question to compare",
+            value=st.session_state.get("last_question", ""),
+            key="comparison_question",
+            placeholder="Ask a question in Chat first, or enter one here.",
+        )
+        st.caption("This compares only the question above. It does not run the batch evaluation dataset.")
+        with st.form("evaluation_form", clear_on_submit=False):
+            run_evaluation_now = st.form_submit_button("Compare the three modes", type="primary")
+        if run_evaluation_now:
+            if not comparison_question.strip():
+                st.warning("Enter a question or ask one in Chat first.")
+            else:
+                try:
+                    st.session_state["evaluation_running"] = True
+                    settings = st.session_state.get("retrieval_settings", {})
+                    from src.models import RetrievalConfig
+                    with st.spinner("Running direct LLM, traditional RAG, and agentic RAG..."):
+                        report = compare_question(
+                            index,
+                            get_llm(),
+                            comparison_question.strip(),
+                            RetrievalConfig(
+                                top_k=int(settings.get("top_k", 5)),
+                                mode=settings.get("mode", "hybrid"),
+                                alpha=float(settings.get("alpha", 0.65)),
+                            ),
+                        )
+                    st.session_state["evaluation_report"] = report
+                except Exception as exc:
+                    st.error(f"Evaluation failed: {exc}")
+                finally:
+                    st.session_state["evaluation_running"] = False
         report = st.session_state.get("evaluation_report")
         if report:
+            st.write(f"Compared question: {report['question']}")
             st.dataframe(report["summary"], use_container_width=True)
-            st.subheader("Failed or partial cases")
-            failed = [row for row in report["rows"] if row["correctness"] < 1.0 or row["citation_validity"] < 1.0]
-            st.dataframe(failed, use_container_width=True)
+            st.subheader("Answers")
+            for row in report["rows"]:
+                with st.expander(row["mode"]):
+                    st.write(row["answer"])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,26 @@
+# Memory and Object References
+
+- Python names refer to objects; assignment generally binds another name to an existing object rather than copying it.
+- Two variables can therefore refer to the same object.
+- Changing a mutable object through one reference can be observed through another reference to that object.
+- Lists, dictionaries, and sets are common mutable built-in types.
+- Integers, floats, strings, and tuples are examples of commonly used immutable types, although a tuple may contain mutable objects.
+- An immutable object cannot be changed in place; an operation that appears to modify it creates or returns another value.
+- `id(obj)` returns an identity value for an object during its lifetime in the current process.
+- The `is` operator tests object identity, while `==` tests value equality as defined by the objects.
+- Use `is None` to test whether a value is the singleton `None`.
+- `copy.copy()` creates a shallow copy of an object.
+- A shallow copy creates a new outer container but retains references to nested objects.
+- `copy.deepcopy()` recursively copies nested objects when possible.
+- Deep copying can be expensive and may not be appropriate for objects such as open files or network connections.
+- Choose a copy strategy based on which parts of an object should be shared and which should be independent.
+- Function arguments pass object references by assignment; a function can mutate a mutable argument.
+- Rebinding a local parameter name does not rebind the caller variable.
+- Unexpected shared mutable state can cause bugs when multiple parts of a program modify the same object.
+- Use immutable data where practical to reduce accidental mutation.
+- Create fresh mutable defaults inside functions rather than sharing them through a default parameter.
+- Be aware that default values on dataclasses and classes can also introduce shared mutable state if configured incorrectly.
+- Large object graphs and retained references can keep objects alive longer than expected.
+- Python manages memory automatically, but references held by containers or caches can prevent objects from being reclaimed.
+- Use profiling and memory measurement tools before attempting memory optimizations.
+- Tests should check whether an operation mutates its input when mutation is part of the documented contract.

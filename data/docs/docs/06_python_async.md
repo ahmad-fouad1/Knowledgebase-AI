@@ -1,0 +1,26 @@
+# Python Asyncio
+
+- Asynchronous programming is useful when a program spends time waiting for network, file, or other I/O operations.
+- Define a coroutine function with `async def`.
+- Calling an `async def` function creates a coroutine object; it does not immediately run the coroutine to completion.
+- Use `await` inside a coroutine to suspend it while an awaitable operation makes progress.
+- `asyncio.run()` is a common entry point for running a top-level coroutine.
+- An event loop schedules and runs asynchronous tasks.
+- `asyncio.create_task()` schedules a coroutine to run concurrently with the current task.
+- Use `asyncio.gather()` when multiple awaitables should be run and their results collected together.
+- Asyncio concurrency is cooperative: a task gives other tasks a chance to run when it awaits.
+- A long CPU-bound calculation does not automatically become faster by placing it in an async function.
+- Blocking calls can prevent the event loop from serving other tasks until the call returns.
+- Move blocking work to an executor or use an asynchronous library when appropriate.
+- Use asynchronous HTTP clients when making many concurrent network requests.
+- Add timeouts to operations that may wait indefinitely so tasks do not remain stuck forever.
+- Handle cancellation carefully and use `try`/`finally` when a coroutine must release resources.
+- An `asyncio` task can be cancelled, which raises `CancelledError` at an await point.
+- Use `async with` for asynchronous context managers that implement asynchronous entry and exit methods.
+- Use `async for` to consume asynchronous iterators.
+- An asynchronous generator uses `async def` together with `yield` to produce values over time.
+- Limit concurrency when creating too many simultaneous tasks could overload a remote service.
+- Use a semaphore or another coordination primitive to cap the number of concurrent operations.
+- Propagate or record task failures so background errors are not silently lost.
+- Do not call `asyncio.run()` from a thread that is already running an event loop.
+- Test asynchronous functions with a test framework that supports awaiting coroutines.

@@ -1,0 +1,26 @@
+# Python Type Hints
+
+- Type hints describe the types expected for variables, function parameters, and return values.
+- Annotations improve readability and provide information to editors and static analysis tools.
+- Python generally does not enforce ordinary annotations automatically when a function is called.
+- `list[str]` describes a list whose elements are expected to be strings.
+- `dict[str, int]` describes a dictionary with string keys and integer values.
+- `str | None` describes a value that may be a string or `None` in modern Python.
+- `X | Y` is union syntax available in Python 3.10 and later.
+- `Optional[X]` is another way to express a value that may be `X` or `None`.
+- Use `Any` when a value is intentionally unconstrained, but avoid it when a more precise type is available.
+- Use `object` when any Python object is accepted but operations should remain type-safe until narrowed.
+- `Sequence[T]` describes an ordered sequence interface without requiring a specific concrete list type.
+- `Mapping[K, V]` describes a read-only mapping interface for key and value types.
+- Protocols describe structural interfaces based on the members an object provides.
+- `TypedDict` can describe dictionaries with a known set of string keys and associated value types.
+- `Literal` can restrict a value to a fixed set of specific values.
+- Type variables allow generic functions and classes to preserve relationships between input and output types.
+- Use `Callable` to describe a function-like value and its parameter and return types.
+- Use `Iterator[T]` or `Iterable[T]` to describe iteration contracts.
+- Static checkers such as mypy or Pyright can identify many type mismatches before runtime.
+- Type checkers can only reason about code and declarations they can analyze; they do not replace runtime validation.
+- Validate data from files, APIs, and users because external input may not match its annotation.
+- Prefer clear, specific types over overly complicated annotations that make code harder to understand.
+- Keep public function annotations accurate as behavior changes.
+- Use type hints as documentation and tooling support, not as a security boundary.
