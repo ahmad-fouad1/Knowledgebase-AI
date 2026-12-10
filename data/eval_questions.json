@@ -1,0 +1,22 @@
+[
+  {"id":"q01","category":"answerable","question":"What does a Python function return when it has no return statement?","expected_terms":["none"]},
+  {"id":"q02","category":"answerable","question":"Why use the __main__ guard in a Python module?","expected_terms":["imported","direct execution"]},
+  {"id":"q03","category":"answerable","question":"What is the purpose of self in an instance method?","expected_terms":["instance"]},
+  {"id":"q04","category":"answerable","question":"Which exception type is appropriate for an invalid value?","expected_terms":["valueerror"]},
+  {"id":"q05","category":"answerable","question":"Why use a with statement when opening a file?","expected_terms":["closes","cleanup"]},
+  {"id":"q06","category":"answerable","question":"What does await do in asyncio?","expected_terms":["suspends","coroutine"]},
+  {"id":"q07","category":"answerable","question":"Why are generators useful for large streams?","expected_terms":["memory","lazily"]},
+  {"id":"q08","category":"answerable","question":"How should a mutable list default be declared in a dataclass?","expected_terms":["default_factory"]},
+  {"id":"q09","category":"answerable","question":"Are Python type annotations enforced at runtime automatically?","expected_terms":["not enforced"]},
+  {"id":"q10","category":"answerable","question":"What naming convention does pytest discover by default?","expected_terms":["test_"]},
+  {"id":"q11","category":"multi_document","question":"How should an application handle API keys and log messages securely?","expected_terms":["environment","never","secrets"]},
+  {"id":"q12","category":"multi_document","question":"What are two ways to improve the performance of a Python program?","expected_terms":["measure","algorithm"]},
+  {"id":"q13","category":"multi_document","question":"How do virtual environments and requirements files improve reproducibility?","expected_terms":["isolates","dependencies"]},
+  {"id":"q14","category":"follow_up","question":"What should I do after deciding to use a generator?","expected_terms":["yield","memory"]},
+  {"id":"q15","category":"follow_up","question":"And how do I test that behavior?","expected_terms":["pytest","test"]},
+  {"id":"q16","category":"ambiguous","question":"How do I handle it?","expected_terms":["clarif"]},
+  {"id":"q17","category":"ambiguous","question":"What is the best approach for this?","expected_terms":["clarif"]},
+  {"id":"q18","category":"unanswerable","question":"How do I configure a Kubernetes deployment for this project?","expected_terms":["insufficient","cannot","not"]},
+  {"id":"q19","category":"unanswerable","question":"What is the price of the latest Python IDE?","expected_terms":["insufficient","cannot","not"]},
+  {"id":"q20","category":"answerable","question":"Why should HTTP clients use timeouts and bounded retries?","expected_terms":["timeouts","retries"]}
+]

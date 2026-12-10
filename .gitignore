@@ -1,0 +1,9 @@
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+data/index/*
+data/uploads/*
+!data/index/.gitkeep
+!data/uploads/.gitkeep
+.streamlit/
