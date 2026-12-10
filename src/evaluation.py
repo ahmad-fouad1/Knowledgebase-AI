@@ -83,7 +83,7 @@ def compare_question(index, llm, question: str, retrieval_config: RetrievalConfi
         },
     ]
     summary = [{key: row[key] for key in ["mode", "citation_validity", "latency_ms", "agent_calls", "retrieval_rounds", "tokens"]} for row in rows]
-    return {"question": question, "rows": rows, "summary": summary}
+    return {"question": question, "rows": rows, "summary": summary, "agentic_result": agentic}
 
 
 def run_evaluation(index, llm, cases: list[dict]) -> dict:

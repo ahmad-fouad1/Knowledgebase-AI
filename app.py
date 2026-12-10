@@ -288,10 +288,13 @@ def main() -> None:
     with tabs[2]:
         st.header("Sources")
         result = st.session_state.get("last_result")
-        if not result or not result.citations:
+        comparison = st.session_state.get("evaluation_report")
+        comparison_result = comparison.get("agentic_result") if comparison else None
+        source_citations = result.citations if result and result.citations else (comparison_result.citations if comparison_result else [])
+        if not source_citations:
             st.info("Citations from the latest answer will appear here.")
         else:
-            for citation in result.citations:
+            for citation in source_citations:
                 cited_label = "cited" if citation.get("cited_in_answer") else "accepted evidence"
                 with st.expander(f"{citation['document']} · {citation['chunk_id']} · page {citation.get('page', 'n/a')} · {cited_label}"):
                     if citation.get("cited_in_answer"):
